@@ -65,9 +65,9 @@ def analyze_with_gemini(text):
             "{\"is_chasing\": true或false, \"part_number\": \"提取出的料號或訂單號(若無則留空)\", \"customer\": \"提取出的客戶名稱(若無則留空)\"}"
             f"\n\n業務訊息：{text}"
         )
-        # 使用 gemini-2.5-flash 或 gemini-1.5-flash
+        
         response = client.models.generate_content(
-            model='gemini-flash',
+            model='gemini-3.5-flash-lite',
             contents=prompt,
         )
         clean_text = response.text.replace("```json", "").replace("```", "").strip()
