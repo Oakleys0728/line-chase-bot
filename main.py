@@ -67,7 +67,7 @@ def analyze_with_gemini(text):
         )
         # 使用 gemini-2.5-flash 或 gemini-1.5-flash
         response = client.models.generate_content(
-            model='gemini-1.5-flash',
+            model='gemini-flash',
             contents=prompt,
         )
         clean_text = response.text.replace("```json", "").replace("```", "").strip()
